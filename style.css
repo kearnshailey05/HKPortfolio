@@ -1,0 +1,566 @@
+* {
+  box-sizing: border-box;
+}
+
+@keyframes twinkle {
+
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes roadScroll {
+  from {
+    background-position-y: 200px, 200px;
+  }
+
+  to {
+    background-position-y: 0px, 0px;
+  }
+}
+
+body {
+  background: url("ImageRef/HK_logo.png") no-repeat top left / 90px,
+    linear-gradient(#4229c3, #af99f7, #de8fde);
+  font-family: "Chewy", cursive;
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  text-decoration: none;
+  color: #5b59b2;
+}
+
+#stars {
+  width: 2px;
+  height: 2px;
+  background: transparent;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  animation: twinkle 3s infinite ease-in-out;
+}
+
+h1 {
+  font-family: "Oleo Script Swash Caps", cursive;
+  font-size: 80px;
+  color: #f9f5ff;
+  width: 100%;
+  text-align: center;
+  margin: 0;
+  padding: 20px 0 10px;
+  text-shadow:
+    0 0 0px #fff,
+    0 0 5px #fff,
+    0 0 15px #700ff0a9,
+    0 0 15px #710ff0a9;
+}
+
+h2 {
+  color: #f1e9ff;
+  font-size: 40px;
+  padding: 0 40px;
+  text-align: center;
+  text-shadow:
+    0 0 0px #fff,
+    0 0 2px #fff,
+    0 0 5px #700ff0a9,
+    0 0 15px #710ff0a9;
+}
+
+h3 {
+  color: #4816a6;
+  padding: 0;
+  font-size: 30px;
+  text-align: center;
+  margin: 0 0 12px;
+}
+
+h4,
+p {
+  color: #4816a6;
+  padding: 0 40px;
+  font-size: 20px;
+}
+
+h5 {
+  font-size: 18px;
+  color: #4816a6;
+  margin: 0;
+  padding: 0;
+  font-weight: normal;
+  line-height: 1.5;
+}
+
+ul {
+  list-style: url("ImageRef/ListSymbol.png");
+}
+
+li {
+  color: #4816a6;
+  line-height: 20px;
+  padding-left: 5px;
+  padding-inline: 10px;
+}
+
+/* Home Page*/
+
+.directory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 300));
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto 50px;
+  padding: 0 20px;
+}
+
+.dir-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: #e2d4f9;
+  border: 6px double #8b5cf6;
+  border-radius: 12px;
+  padding: 100px 100px 120px;
+  box-shadow: 0 4px 12px #d3b5fdc7;
+  color: #4816a6;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  gap: 40px;
+}
+
+.dir-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px #b89df0cc;
+  color: #4816a6;
+}
+
+.dir-card h3 {
+  margin: 0;
+  font-size: 40px;
+  color: #4816a6;
+  padding: 0;
+}
+
+.dir-icon {
+  font-size: 80px;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.dir-desc {
+  font-family: "Chewy", cursive;
+  font-size: 32px;
+  color: #6a3bbf;
+  margin: 0;
+  padding: 0;
+  line-height: 1.4;
+}
+
+
+
+/* Nav layout */
+
+.nav-bar {
+  font-family: "Chewy", cursive;
+  background-color: #e2d4f9;
+  text-align: center;
+  padding: 10px;
+  margin: 10px auto;
+  width: 80%;
+  min-width: 80px;
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.3);
+  border: 4px double #8b5cf6;
+  border-radius: 10px;
+}
+
+.nav-bar ul {
+  list-style: none;
+  display: flex;
+  padding: 20px;
+  margin: 0;
+}
+
+.nav-bar li {
+  padding: 10px;
+}
+
+.nav-bar a:hover {
+  color: #754cbd;
+  text-shadow: 1px 1px 2px #8c69c8;
+}
+
+/* Art / Video layout */
+
+.landscape {
+  display: block;
+  z-index: 1;
+  width: 100%;
+  border-radius: 10px;
+}
+
+.imgs img {
+  align-items: center;
+  border-radius: 10px;
+  max-width: 75%;
+  border: 4px double #8b5cf6;
+  background-color: #e2d4f9;
+  border-radius: 8px;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  display: block;
+}
+
+.video-container video {
+  max-width: 100%;
+  margin: 0 auto;
+  display: block;
+  border: #8b5cf6 double 4px;
+  background-color: #e2d4f9;
+  border-radius: 10px;
+}
+
+/* Main */
+
+main {
+  margin: 20px auto;
+  padding: 10px 20px 30px;
+  max-width: 1300px;
+}
+
+/*Buttons*/
+
+input[type="submit"],
+input[type="button"],
+.link-button {
+  background-color: #e2d4f9;
+  font-family: "Chewy", cursive;
+  color: #5b59b2;
+  padding: 10px 20px;
+  border: 2px double #8b5cf6;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: medium;
+  display: block;
+  margin: 15px auto;
+  width: fit-content;
+}
+
+/* Form */
+
+.form-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 10px auto;
+  width: 80%;
+}
+
+form {
+  display: flex;
+  margin: 10px auto;
+  font-size: medium;
+  flex-direction: column;
+  text-align: left;
+  width: 80%;
+}
+
+label {
+  margin: 5px 0;
+  font-size: 20px;
+  font-weight: bold;
+  color: #4816a6;
+  width: 100%;
+}
+
+textarea,
+input[type="text"],
+input[type="email"] {
+  padding: 10px;
+  font-size: medium;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  resize: vertical;
+}
+
+/* 
+ GAME PAGE LAYOUT
+*/
+
+.game-container {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 94%;
+  max-width: 1300px;
+  margin: 20px auto 50px;
+}
+
+/* Game card: mobile = column */
+.game-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+/* box styles*/
+.description-box,
+.game-box {
+  border: 6px double #8b5cf6;
+  border-radius: 12px;
+  background: #e2d4f9;
+  box-shadow: 0 4px 12px #d3b5fdc7;
+  padding: 20px;
+}
+
+/* Description: */
+.description-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.description-box h3 {
+  flex-shrink: 0;
+}
+
+/* Game box */
+.game-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #e2d4f9;
+}
+
+/* Road box: sizes to the road's height*/
+.road-box {
+  padding: 12px;
+  justify-content: flex-start;
+  overflow: visible;
+}
+
+/*Tic-Tac-Toe board */
+
+#board {
+  margin: 10px auto;
+  width: min(72vw, 320px);
+  height: min(72vw, 320px);
+  table-layout: fixed;
+  border-collapse: collapse;
+  border: 4px solid #8b5cf6;
+  background-color: #e2d4f9;
+  cursor: pointer;
+}
+
+#board td {
+  border: 2px solid #8b5cf6;
+  width: 33.33%;
+  height: 33.33%;
+  text-align: center;
+  vertical-align: middle;
+  font-size: clamp(24px, 8vw, 60px);
+  padding: 0;
+  color: #4816a6;
+}
+
+/*Road game*/
+#Road-game {
+  position: relative;
+  overflow: hidden;
+  border: 4px double #8b5cf6;
+  background-color: black;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Road stripe background */
+#Road-lanes {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-image: url("RaceGame/road-stripes.png"),
+    url("RaceGame/road-stripes.png");
+  background-repeat: repeat-y;
+  animation: roadScroll 0.3s linear infinite;
+}
+
+/* Sprites*/
+.player,
+.obstacle_1,
+.obstacle_2 {
+  position: absolute;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.player {
+  background-image: url("RaceGame/Motorist.png");
+  background-size: cover;
+}
+
+.obstacle_1 {
+  background-image: url("RaceGame/Rock-obj.png");
+  background-size: cover;
+}
+
+.obstacle_2 {
+  background-image: url("RaceGame/Cone-obj.png");
+  background-size: cover;
+}
+
+/* Score */
+.score-display {
+  font-size: 22px;
+  font-family: "Chewy", cursive;
+  color: #4816a6;
+  margin: 8px 0 0;
+  padding: 0;
+  font-weight: bold;
+}
+
+.game-hint {
+  font-size: 15px;
+  color: #6a3bbf;
+  margin: 4px 0 0;
+  padding: 0;
+  line-height: 1.4;
+}
+
+/*Footer*/
+
+footer {
+  padding: 20px;
+  font-size: medium;
+  margin: 10px auto;
+  width: 80%;
+  text-align: center;
+  color: #f1e9ff;
+}
+
+/* DESKTOP */
+
+@media (min-width: 1080px) {
+
+  h1 {
+    text-align: center
+  }
+
+  h2,
+  h4,
+  h3,
+  p {
+    padding-left: 50px;
+    padding-right: 50px;
+  }
+
+  .nav-bar ul {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .nav-bar li {
+    padding: 10px;
+  }
+
+  nav {
+    text-align: center;
+    margin: 10px;
+  }
+
+  body {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  header {
+    grid-row: 1/2;
+    grid-column: 2/3;
+  }
+
+  div {
+    grid-row: 2/3;
+    grid-column: 2/3;
+  }
+
+  main {
+    grid-row: 2/4;
+    grid-column: 3/5;
+  }
+
+  footer {
+    grid-row: 4/5;
+    grid-column: 2/3;
+  }
+
+  nav li {
+    border-bottom: 0px;
+  }
+
+  section {
+    float: middle;
+  }
+
+  .video-container {
+    grid-row: 2/3;
+    grid-column: 3/5;
+  }
+
+  .link-button {
+    display: flex;
+    justify-content: center;
+    float: middle;
+  }
+
+  body {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  .game-card {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .description-box {
+    flex: 0 1 320px;
+    min-width: 320px;
+    gap: 10px;
+    padding-top: 20px;
+    justify-content: top, center;
+  }
+
+  h5 {
+    margin-top: 0px;
+    padding-inline: 5px;
+    font-size: 22px;
+    justify-content: top;
+  }
+
+  .game-hint,
+  .score-display {
+    font-size: larger;
+    align-items: bottom;
+  }
+
+  .game-box {
+    flex: 1;
+    min-width: 0;
+  }
+
+  #board {
+    width: clamp(260px, 32vw, 420px);
+    height: clamp(260px, 32vw, 420px);
+  }
+
+}

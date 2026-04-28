@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Oleo+Script+Swash+Caps:wght@400;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Chewy&display=swap');
+    </style>
+
+    <title>HKDigitalArt</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="ImageRef/ListSymbol.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+<div id="stars"></div>
+<style>
+    #stars {
+        width: 2px;
+        range: 100px;
+        height: 2px;
+        position: absolute;
+        z-index: -1;
+        background: transparent;
+        top: 0;
+        left: 0;
+        animation: twinkle 3s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+
+        0%,
+        100% {
+            opacity: 0.4;
+        }
+
+        50% {
+            opacity: 1;
+        }
+    }
+</style>
+
+<body>
+
+    <head>
+
+        <h1> HK Portfolio </h1>
+
+    </head>
+
+    <Nav class="nav-bar">
+
+        <b>
+            <h3>
+                <a href="index.html">Home</a> &nbsp;
+
+                <a href="HKGames.html"> Games</a> &nbsp;
+
+                <a href="HKDigitalArt.html"> Digital Art </a> &nbsp;
+
+                <a href="HKAnimations.html"> Animations</a> &nbsp;
+
+                <a href="HKProjects.html"> Projects</a> &nbsp;
+
+                <a href="HKContactMe.html"> Contact Me</a> &nbsp;
+            </h3>
+        </b>
+
+    </Nav>
+
+
+    <main>
+
+        <Imgs class="imgs">
+            <br>
+
+            <h2> Digital Art</h2>
+            <div class="landscape">
+                <img src="ImageRef/Your_Name.JPG" alt="Your_Name" width="1080" boarder-width=5px>
+            </div>
+
+            <ul>
+                <li> This was longtime favorite movie of mine "Your Name"; I ended up messing up the layers, so I never
+                    went back to finish it. </li>
+            </ul> <br>
+            <div class="landscape">
+                <img src="ImageRef/Lonely_Beauty.jpg" width="1280">
+            </div>
+
+            <ul>
+                <li> "Lone Moon", 2022.</li>
+            </ul> <br>
+            <div class="landscape">
+                <img src="ImageRef/The_Bean_Trees.jpg" width="1280">
+            </div>
+            <ul>
+                <li> This was done for a school project; "The Bean Trees", 2022. </li>
+                </div>
+            </ul> <br> <br>
+
+    </main>
+
+    <footer>
+        <i><small>Copyright &copy; 2026 HKPortfolio <br>
+                <a href="kearnshailey05@gmail.com"> hkearns05@gmail.com</a>
+            </small> </i>
+
+    </footer>
+
+    <script>
+        const starContainer = document.getElementById('stars');
+        const starCount = 150;
+        const minDistance = 8; // increase this for more spacing
+        let stars = [];
+        let result = "";
+
+        for (let i = 0; i < starCount; i++) {
+            // randomizes stars using X & Y positions
+            const x = Math.floor(Math.random() * 100);
+            const pageHeight = document.body.scrollHeight;
+            const y = Math.random() * pageHeight;
+
+            const size = Math.random() * 2;
+            const opacity = Math.random() * 0.8 + 0.2;
+            // Add the star to list using XY variables and RGB (couldnt use hex bc lack of opacity)
+            result += `${x}vw ${y}px ${size}px rgba(255,255,255,${opacity})`;
+
+            if (i < starCount - 1) {
+                result += ",";
+            }
+        }
+        // Applies all stars to the div
+        starContainer.style.boxShadow = result;
+    </script>
+
+</body>
+
+</html>

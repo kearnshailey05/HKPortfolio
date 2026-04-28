@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Oleo+Script+Swash+Caps:wght@400;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Chewy&display=swap');
+  </style>
+
+
+  <title>HKAnimations</title>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="ImageRef/ListSymbol.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+
+<style>
+  #stars {
+    width: 2px;
+    range: 100px;
+    height: 2px;
+    position: absolute;
+    z-index: -1;
+    background: transparent;
+    top: 0;
+    left: 0;
+    animation: twinkle 3s infinite ease-in-out;
+  }
+
+  @keyframes twinkle {
+
+    0%,
+    100% {
+      opacity: 0.4;
+    }
+
+    50% {
+      opacity: 1;
+    }
+  }
+</style>
+
+<body>
+
+  <head>
+
+    <h1> HK Portfolio </h1>
+
+  </head>
+
+
+  <Nav class="nav-bar">
+
+    <b>
+      <h3>
+        <a href="index.html">Home</a> &nbsp;
+
+        <a href="HKGames.html"> Games</a> &nbsp;
+
+        <a href="HKDigitalArt.html"> Digital Art </a> &nbsp;
+
+        <a href="HKAnimations.html"> Animations</a> &nbsp;
+
+        <a href="HKProjects.html"> Projects</a> &nbsp;
+
+        <a href="HKContactMe.html"> Contact Me</a> &nbsp;
+      </h3>
+    </b>
+
+  </Nav>
+
+
+  <main>
+
+    <h2>Animations</h2>
+
+    <Imgs class="imgs">
+
+      <img src="ImageRef/Ellie_Sprite.gif" alt="Ellie Sprite">
+
+      <ul>
+        <li> This was my first attempt at pixel art; "Ellie", 2023. </li>
+      </ul> <br>
+    </Imgs>
+
+    <div class="video-container" style="--aspect-ratio: 2 / 3;">
+      <Vids class .vids>
+        <video width="720" controls>
+          <source src="VideoRef/Magic Circle.mp4" type="video/mp4">
+        </video>
+        <ul>
+          <li> This animated as a background for my phone, however, it wasn't quite right, so I made it into this. </li>
+        </ul> <br>
+    </div>
+    <br>
+
+    <Imgs class="imgs">
+
+      <img src="VideoRef/Rolling_Girl_Style_Attempt_.gif">
+
+
+      <ul>
+       <li>This was just practice for when I first got procreate. </li>
+      </ul>
+      <br>
+    </Imgs>
+  </main>
+
+  <footer>
+    <i><small>Copyright &copy; 2026 HKPortfolio <br>
+        <a href="hkearns05@gmail.com"> hkearns05@gmail.com</a>
+      </small> </i>
+
+  </footer>
+
+  <div id="stars"></div>
+  <script>
+    const starContainer = document.getElementById('stars');
+    const starCount = 150;
+    const minDistance = 8; // increase this for more spacing
+    let stars = [];
+    let result = "";
+
+    for (let i = 0; i < starCount; i++) {
+      // randomizes stars using X & Y positions
+      const x = Math.floor(Math.random() * 100);
+      const pageHeight = document.body.scrollHeight;
+      const y = Math.random() * pageHeight;
+
+      const size = Math.random() * 2;
+      const opacity = Math.random() * 0.8 + 0.2;
+      // Add the star to list using XY variables and RGB (couldnt use hex bc lack of opacity)
+      result += `${x}vw ${y}px ${size}px rgba(255,255,255,${opacity})`;
+
+      if (i < starCount - 1) {
+        result += ",";
+      }
+    }
+    // Applies all stars to the div
+    starContainer.style.boxShadow = result;
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Oleo+Script+Swash+Caps:wght@400;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Chewy&display=swap');
+  </style>
+
+  <title>HKGames</title>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="ImageRef/ListSymbol.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+  <div id="stars"></div>
+  <style>
+    #stars {
+      width: 2px;
+      range: 100px;
+      height: 2px;
+      position: absolute;
+      z-index: -1;
+      background: transparent;
+      top: 0;
+      left: 0;
+      animation: twinkle 3s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+
+      0%,
+      100% {
+        opacity: 0.4;
+      }
+
+      50% {
+        opacity: 1;
+      }
+    }
+  </style>
+
+  <header>
+    <h1>HK Portfolio</h1>
+  </header>
+
+  <nav class="nav-bar">
+    <b>
+      <h3>
+        <a href="index.html">Home</a> &nbsp;
+        <a href="HKGames.html">Games</a> &nbsp;
+        <a href="HKDigitalArt.html">Digital Art</a> &nbsp;
+        <a href="HKAnimations.html">Animations</a> &nbsp;
+        <a href="HKProjects.html">Projects</a> &nbsp;
+        <a href="HKContactMe.html">Contact Me</a> &nbsp;
+      </h3>
+    </b>
+  </nav>
+
+  <main>
+    <h2>Games</h2>
+
+    <div class="game-container">
+
+      <!--Tic-Tac-Toe-->
+      <div class="game-card">
+
+        <div class="description-box">
+          <div id="descript-title">
+            <h3>Tic-Tac-Toe</h3>
+          </div>
+          <h5>For this assignment, I had to use a table somewhere in my website, however,
+            I had no real use for one. I decided to try and use it as a board for a
+            Tic-Tac-Toe game. Since I am also creating a text based video game for a
+            separate final, I figured I could include both small games here.</h5>
+        </div>
+
+        <div class="game-box">
+          <table id="board">
+            <tr>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+          </table>
+          <input type="button" id="reset" value="Reset Game">
+        </div>
+
+      </div>
+
+      <!--Road Game-->
+      <div class="game-card">
+
+        <div class="description-box">
+          <div id="descript-title">
+            <h3>Road Dodge</h3>
+          </div>
+          <h5>A small dodge-the-obstacles style driving game made from pixel assets I drew.
+            Avoid the objects as you go, and each dogde adds to the score.
+            Very Simple game as its difficulty doesn't change, but I'm just happy I finally made it work.</h5>
+          <p id="Road-score" class="score-display">Score: 0</p>
+          <p class="game-hint">Click the road to start.<br>← → arrow keys to dodge.</p>
+        </div>
+
+        <div class="game-box road-box">
+          <!-- All game elements (player, obstacles) are positioned here-->
+          <div id="Road-game">
+            <div id="Road-lanes"></div>
+            <div id="player" class="player"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <i><small>Copyright &copy; 2026 HKPortfolio <br>
+      <a href="hkearns05@gmail.com"> hkearns05@gmail.com</a>
+    </small></i>
+  </footer>
+
+  <!-- SCRIPTS -->
+
+  <script>
+    // Tic-Tac-Toe
+    const cells = document.querySelectorAll("#board td");
+    const resetButton = document.getElementById("reset");
+    let currentPlayer = "X";
+
+    cells.forEach(cell => {
+      cell.addEventListener("click", () => {
+        if (cell.textContent !== "") return;
+        cell.textContent = currentPlayer;
+        currentPlayer = currentPlayer === "X" ? "O" : "X";
+      });
+    });
+
+    resetButton.addEventListener("click", () => {
+      cells.forEach(cell => { cell.textContent = ""; });
+      currentPlayer = "X";
+    });
+  </script>
+
+  <script>
+    // Road Game
+
+    const NATIVE_W = 18;
+    const NATIVE_H = 32;
+
+    // ── DOM references (stable across rebuilds) ────
+    const roadGame = document.getElementById("Road-game");
+    const roadLanes = document.getElementById("Road-lanes");
+    const player = document.getElementById("player");
+    const scoreText = document.getElementById("Road-score");
+
+    // Computed dimensions
+    let ROAD_W, ROAD_H, LANE_W, lanes, SPR_W, SPR_H, PLR_BTM, PLR_TOP, SPEED;
+
+    // ── Game state
+    let playerLane = 1;
+    let obstacles = [];
+    let score = 0;
+    let gameOver = true;
+    let started = false;
+    let spawnTimer = null;
+    let animFrame = null;
+
+    // Build / rebuild road dimensions from container width 
+    function buildRoad() {
+      // Kill running game cleanly
+      gameOver = true;
+      started = false;
+      clearInterval(spawnTimer);
+      cancelAnimationFrame(animFrame);
+      obstacles.forEach(o => o.el.remove());
+      obstacles = [];
+      scoreText.textContent = "Score: 0";
+
+      // Available width 
+      const boxW = roadGame.parentElement.clientWidth || window.innerWidth;
+      const cap = Math.min(boxW, 520);
+      ROAD_W = Math.floor(cap * 0.95);
+
+      // Pixel scale: 
+      const PX = Math.max(1, Math.floor(ROAD_W / (NATIVE_W * 5)));
+
+      SPR_W = NATIVE_W * PX;
+      SPR_H = NATIVE_H * PX;
+
+      LANE_W = Math.floor(ROAD_W / 3);
+      ROAD_H = Math.round(ROAD_W * (4 / 3));
+
+      const LANE_CTR = Math.round((LANE_W - SPR_W) / 2);
+      lanes = [LANE_CTR, LANE_W + LANE_CTR, LANE_W * 2 + LANE_CTR];
+
+      SPEED = Math.max(2, PX * 2.5);
+      PLR_BTM = SPR_H;
+      PLR_TOP = ROAD_H - PLR_BTM - SPR_H;
+
+      const STRIPE_X = [Math.round(LANE_W - 4), Math.round(LANE_W * 2 - 4)];
+
+      // Apply sizes to DOM
+      roadGame.style.width = ROAD_W + "px";
+      roadGame.style.height = ROAD_H + "px";
+
+      roadLanes.style.width = ROAD_W + "px";
+      roadLanes.style.height = ROAD_H + "px";
+      roadLanes.style.backgroundPositionX = `${STRIPE_X[0]}px, ${STRIPE_X[1]}px`;
+
+      player.style.width = SPR_W + "px";
+      player.style.height = SPR_H + "px";
+      player.style.bottom = PLR_BTM + "px";
+      player.style.left = lanes[1] + "px";
+      playerLane = 1;
+    }
+
+    // Run once on load 
+    window.addEventListener("load", buildRoad);
+
+    // Rebuild on resize
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(buildRoad, 150);
+    });
+
+    // Start / restart on click 
+    roadGame.addEventListener("click", () => {
+      if (started) return;
+
+      obstacles.forEach(o => o.el.remove());
+      obstacles = [];
+      score = 0;
+      gameOver = false;
+      started = true;
+      playerLane = 1;
+
+      scoreText.textContent = "Score: 0";
+      player.style.left = lanes[playerLane] + "px";
+      roadLanes.style.animationPlayState = "running";
+
+      spawnTimer = setInterval(() => {
+        if (!gameOver) spawnObstacle();
+      }, 1200);
+
+      if (animFrame) cancelAnimationFrame(animFrame);
+      loop();
+    });
+
+    //Spawn oobstacle 
+    function spawnObstacle() {
+      const lane = Math.floor(Math.random() * 3);
+      const types = ["obstacle_1", "obstacle_2"];
+      const type = types[Math.floor(Math.random() * types.length)];
+
+      const obs = document.createElement("div");
+      obs.classList.add(type);
+      obs.style.width = SPR_W + "px";
+      obs.style.height = SPR_H + "px";
+      obs.style.left = lanes[lane] + "px";
+      obs.style.top = -SPR_H + "px";
+      roadGame.appendChild(obs);
+
+      obstacles.push({ el: obs, lane, y: -SPR_H, passed: false });
+    }
+
+    // ── Main loop ─-
+    function loop() {
+      if (gameOver) return;
+
+      player.style.left = lanes[playerLane] + "px";
+
+      for (const o of obstacles) {
+        o.y += SPEED;
+        o.el.style.top = o.y + "px";
+
+        // Collision: same lane & bounding boxes overlap on Y
+        if (
+          o.lane === playerLane &&
+          o.y + SPR_H > PLR_TOP &&
+          o.y < PLR_TOP + SPR_H
+        ) {
+          gameOver = true;
+          started = false;
+          clearInterval(spawnTimer);
+          roadLanes.style.animationPlayState = "paused"
+          scoreText.textContent =
+            "Game Over!  Score: " + score + "  —  Click to retry";
+          return;
+        }
+
+        // Score: obstacle cleared below the player
+        if (!o.passed && o.y > PLR_TOP + SPR_H) {
+          score++;
+          o.passed = true;
+          scoreText.textContent = "Score: " + score;
+        }
+      }
+
+      // Remove obstacles that scrolled off the bottom
+      obstacles = obstacles.filter(o => {
+        if (o.y > ROAD_H + SPR_H) { o.el.remove(); return false; }
+        return true;
+      });
+
+      animFrame = requestAnimationFrame(loop);
+    }
+
+    // ── Keyboard controls 
+    document.addEventListener("keydown", e => {
+      if (e.key === "ArrowLeft" && playerLane > 0) playerLane--;
+      if (e.key === "ArrowRight" && playerLane < 2) playerLane++;
+    });
+
+    //mobile controls
+    roadGame.addEventListener("touchstart", e => {
+      e.preventDefault();
+      const touch = e.touches[0];
+      const rect = roadGame.getBoundingClientRect();
+      const tapX = touch.clientX - rect.left;
+      if (tapX < ROAD_W / 2 && playerLane > 0) playerLane--;
+      if (tapX > ROAD_W / 2 && playerLane < 2) playerLane++;
+    }, { passive: false });
+  </script>
+
+  <script>
+    const starContainer = document.getElementById('stars');
+    const starCount = 150;
+    const minDistance = 8; // increase this for more spacing
+    let stars = [];
+    let result = "";
+
+    for (let i = 0; i < starCount; i++) {
+      // randomizes stars using X & Y positions
+      const x = Math.floor(Math.random() * 100);
+      const pageHeight = document.body.scrollHeight;
+      const y = Math.random() * pageHeight;
+
+      const size = Math.random() * 2;
+      const opacity = Math.random() * 0.8 + 0.2;
+      // Add the star to list using XY variables and RGB (couldnt use hex bc lack of opacity)
+      result += `${x}vw ${y}px ${size}px rgba(255,255,255,${opacity})`;
+
+      if (i < starCount - 1) {
+        result += ",";
+      }
+    }
+    // Applies all stars to the div
+    starContainer.style.boxShadow = result;
+  </script>
+
+
+</body>
+
+</html>
